@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Currículum Profesional - Ing. de Software</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f5f5f5;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+      position: relative;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      list-style: none;
+      background-color: rgba(0, 0, 0, 0.6);
+      padding: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    section {
+      padding: 50px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-size: 28px;
+      color: #004080;
+    }
+
+    .slider {
+      position: relative;
+      overflow: hidden;
+      height: 100px;
+    }
+
+    .slide {
+      display: none;
+      text-align: center;
+      font-size: 18px;
+      padding: 20px;
+      background: #e0e0e0;
+      border-radius: 10px;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    .slider-controls {
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .slider-controls button {
+      background-color: #004080;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      margin: 0 5px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skills li {
+      background: #004080;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 20px;
+      list-style: none;
+    }
+
+    .filtro {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .filtro button {
+      margin: 5px;
+      padding: 10px 20px;
+      border: none;
+      background-color: #004080;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .proyectos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .proyecto {
+      flex: 1 1 30%;
+      background: #fff;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    form {
+      background: #e8f0fe;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 600px;
+      margin: auto;
+      box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+    }
+
+    form input, form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    form button {
+      background-color: #004080;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin-top: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    footer {
+      background: #004080;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+    }
+
+    .intro {
+      background-color: rgba(0,0,0,0.4);
+      padding: 40px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    .intro h1 {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+
+    .intro h2 {
+      font-size: 24px;
+      margin: 0;
+      color: #fff;
+    }
+
+    .whatsapp-button {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #25d366;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1001;
+    }
+
+    .whatsapp-button img {
+      width: 30px;
+      height: 30px;
+    }
+
+    #modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+    }
+
+    #modal > div {
+      background: rgb(0, 0, 0);
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      color: white;
+
+    #modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 1001;
+}
+
+#modal > div {
+  background: #000;
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+    }
+  </style>
+</head>
+<body>
+  <!-- ... aquí va el contenido HTML como header, nav, secciones, etc. ... -->
+
+  <div class="form-container">
+    <form id="contact-form">
+      <h2>Feedback</h2>
+      <br>
+      <input type="text" name="user_name" placeholder="Tu nombre" required />
+      <br>
+      <input type="email" name="user_email" placeholder="Tu correo" required />
+      <br>
+      <input type="text" name="subject" placeholder="Asunto" />
+      <br>
+      <textarea name="message" placeholder="Mensaje" required></textarea>
+      <button type="submit">Enviar mensaje</button>
+    </form>
+  </div>
+ 
+    <!-- ANTES del cierre de body -->
+<section id="contacto">
+  <!-- Tu formulario aquí -->
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@2/dist/email.min.js"></script>
+<script>
+  // tu script aquí...
+</script>
+</body>
+
+
+  <div id="modal">
+    <div>
+      <p>✅ Mensaje enviado correctamente.</p>
+      <button id="closeModal">Cerrar</button>
+    </div>
+  </div>
+
+  <a class="whatsapp-button" href="https://wa.me/18494736789" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@2/dist/email.min.js"></script>
+  <script>
+    emailjs.init("RfV_12RWOMWGgjAgO");
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const form = document.getElementById("contact-form");
+      const modal = document.getElementById("modal");
+      const closeBtn = document.getElementById("closeModal");
+
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          emailjs.sendForm("service_lm9d4aj", "template_im1vjdd", form)
+            .then(() => {
+              modal.style.display = "flex";
+              form.reset();
+            }, (error) => {
+              alert("Error al enviar: " + error.text);
+            });
+        });
+      }
+
+      if (closeBtn && modal) {
+        closeBtn.addEventListener("click", function () {
+          modal.style.display = "none";
+        });
+
+        window.addEventListener("click", function (e) {
+          if (e.target === modal) {
+            modal.style.display = "none";
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
+
